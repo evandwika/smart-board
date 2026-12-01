@@ -193,7 +193,7 @@ function initPortfolioBento() {
 }
 
 // -------------------------------------------------------------
-// 5. SERIES STICKY NAV SCROLL SPY & SMOOTH CLICK
+// 5. SERIES STICKY NAV SCROLL SPY, SMOOTH CLICK & URL HASH SYNC
 // -------------------------------------------------------------
 function initSeriesNavScrollSpy() {
   const pills = document.querySelectorAll('.series-pill');
@@ -203,6 +203,7 @@ function initSeriesNavScrollSpy() {
   const subpills = document.querySelectorAll('.series-subpill');
   let manualLockTimer = null;
   let isManualScrolling = false;
+  let lastSyncedHash = window.location.hash || '';
 
   function setManualScrollLock() {
     isManualScrolling = true;
@@ -210,6 +211,14 @@ function initSeriesNavScrollSpy() {
     manualLockTimer = setTimeout(() => {
       isManualScrolling = false;
     }, 850);
+  }
+
+  function updateUrlHash(newHash) {
+    const cleanHash = newHash || '';
+    if (window.location.hash === cleanHash && lastSyncedHash === cleanHash) return;
+    lastSyncedHash = cleanHash;
+    const targetUrl = `${window.location.pathname}${window.location.search}${cleanHash}`;
+    window.history.replaceState(null, '', targetUrl);
   }
 
   function switchBrandSeries(brandName) {
@@ -225,29 +234,35 @@ function initSeriesNavScrollSpy() {
     });
   }
 
+  function activateBrandUI(brandName, activeSubHash = null) {
+    if (!brandName) return;
+    pills.forEach(p => {
+      p.classList.toggle('active', p.getAttribute('data-brand') === brandName);
+    });
+    switchBrandSeries(brandName);
+    const targetGroup = document.querySelector(`[data-brand-series="${brandName}"]`);
+    if (targetGroup) {
+      const groupPills = targetGroup.querySelectorAll('.series-subpill');
+      groupPills.forEach((sp, idx) => {
+        const isMatch = activeSubHash ? sp.getAttribute('href') === activeSubHash : idx === 0;
+        sp.classList.toggle('active', isMatch);
+      });
+    }
+  }
+
   const sections = [];
   pills.forEach(pill => {
     const hash = pill.getAttribute('href');
     if (hash && hash.startsWith('#')) {
       const el = document.querySelector(hash);
       if (el) {
-        sections.push({ pill, el });
+        sections.push({ pill, el, hash });
         pill.addEventListener('click', (e) => {
           e.preventDefault();
           setManualScrollLock();
-          pills.forEach(p => p.classList.remove('active'));
-          pill.classList.add('active');
-
           const brandName = pill.getAttribute('data-brand');
-          if (brandName) {
-            switchBrandSeries(brandName);
-            const targetGroup = document.querySelector(`[data-brand-series="${brandName}"]`);
-            if (targetGroup) {
-              const groupPills = targetGroup.querySelectorAll('.series-subpill');
-              groupPills.forEach((sp, idx) => sp.classList.toggle('active', idx === 0));
-            }
-          }
-
+          activateBrandUI(brandName);
+          updateUrlHash(hash);
           el.scrollIntoView({ behavior: 'smooth' });
         });
       }
@@ -263,21 +278,13 @@ function initSeriesNavScrollSpy() {
         if (el) {
           const group = pill.closest('[data-brand-series]');
           const brandName = group ? group.getAttribute('data-brand-series') : null;
-          subSections.push({ pill, el, brandName });
+          subSections.push({ pill, el, brandName, hash });
 
           pill.addEventListener('click', (e) => {
             e.preventDefault();
             setManualScrollLock();
-            if (group) {
-              group.querySelectorAll('.series-subpill').forEach(p => p.classList.remove('active'));
-              pill.classList.add('active');
-            }
-            if (brandName) {
-              pills.forEach(p => {
-                p.classList.toggle('active', p.getAttribute('data-brand') === brandName);
-              });
-              switchBrandSeries(brandName);
-            }
+            activateBrandUI(brandName, hash);
+            updateUrlHash(hash);
             el.scrollIntoView({ behavior: 'smooth' });
           });
         }
@@ -287,10 +294,40 @@ function initSeriesNavScrollSpy() {
 
   if (!sections.length) return;
 
+  function applyHashTarget(hash, smooth = false) {
+    if (!hash) return false;
+    const brandMatch = sections.find(s => s.hash === hash);
+    if (brandMatch) {
+      setManualScrollLock();
+      activateBrandUI(brandMatch.pill.getAttribute('data-brand'));
+      lastSyncedHash = hash;
+      brandMatch.el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+      return true;
+    }
+    const subMatch = subSections.find(s => s.hash === hash);
+    if (subMatch) {
+      setManualScrollLock();
+      activateBrandUI(subMatch.brandName, hash);
+      lastSyncedHash = hash;
+      subMatch.el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+      return true;
+    }
+    return false;
+  }
+
   function updateActivePill() {
     if (isManualScrolling) return;
 
-    const scrollPos = window.scrollY + 200;
+    const scrollPos = window.scrollY + 220;
+    const firstSectionTop = sections[0].el.getBoundingClientRect().top + window.scrollY;
+
+    // Jika masih di area Hero (di atas bagian katalog Hikvision)
+    if (scrollPos < firstSectionTop) {
+      activateBrandUI(sections[0].pill.getAttribute('data-brand'));
+      updateUrlHash('');
+      return;
+    }
+
     let current = sections[0];
     for (let i = 0; i < sections.length; i++) {
       const top = sections[i].el.getBoundingClientRect().top + window.scrollY;
@@ -299,14 +336,11 @@ function initSeriesNavScrollSpy() {
       }
     }
 
-    pills.forEach(p => p.classList.remove('active'));
     if (current) {
-      current.pill.classList.add('active');
       const activeBrand = current.pill.getAttribute('data-brand');
-      if (activeBrand) {
-        switchBrandSeries(activeBrand);
+      let activeSubHash = null;
 
-        // Update active series subpill within active brand
+      if (activeBrand) {
         const brandSubs = subSections.filter(s => s.brandName === activeBrand);
         if (brandSubs.length) {
           let currentSub = brandSubs[0];
@@ -316,12 +350,12 @@ function initSeriesNavScrollSpy() {
               currentSub = brandSubs[j];
             }
           }
-          brandSubs.forEach(s => s.pill.classList.remove('active'));
-          if (currentSub) {
-            currentSub.pill.classList.add('active');
-          }
+          if (currentSub) activeSubHash = currentSub.hash;
         }
       }
+
+      activateBrandUI(activeBrand, activeSubHash);
+      updateUrlHash(current.hash);
     }
   }
 
@@ -335,7 +369,15 @@ function initSeriesNavScrollSpy() {
       spyTicking = true;
     }
   }, { passive: true });
-  window.requestAnimationFrame(updateActivePill);
+
+  window.addEventListener('hashchange', () => {
+    applyHashTarget(window.location.hash, true);
+  });
+
+  // Tangani hash awal (mis. saat masuk via produk/#zelt atau produk/#samsung)
+  if (!applyHashTarget(window.location.hash, false)) {
+    window.requestAnimationFrame(updateActivePill);
+  }
 }
 
 // -------------------------------------------------------------

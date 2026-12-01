@@ -30,25 +30,13 @@
   --color-navy: #002B9A;
   --color-navy-dark: #001A66;
   --color-navy-deep: #051336;
-  --color-navy-light: #1A4ED8;
-  --color-navy-accent: #2563EB;
   --color-navy-subtle: #EEF2FF;
-  --color-navy-glow: rgba(0, 43, 154, 0.12);
 
   --color-soft-gray: #F8FAFC;
-  --color-soft-gray-alt: #F1F5F9;
-  --color-soft-gray-card: #FFFFFF;
   --color-border: #E2E8F0;
-  --color-border-hover: #CBD5E1;
 
   --color-text-title: #051336;
   --color-text-main: #1E293B;
-  --color-text-muted: #64748B;
-  --color-text-light: #94A3B8;
-
-  --color-success: #059669;
-  --color-success-bg: #ECFDF5;
-  --color-gold: #D97706;
 
   /* Typography */
   --font-heading: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -57,10 +45,7 @@
   /* Transitions & Shadows */
   --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
   --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 43, 154, 0.08), 0 8px 10px -6px rgba(0, 43, 154, 0.04);
-  --shadow-navy: 0 12px 24px -4px rgba(0, 43, 154, 0.22);
 }
 
 /* Global Reset & Base */
@@ -88,8 +73,7 @@ body {
 
 /* Typography Hierarchy */
 h1, h2, h3, h4, h5, h6,
-.font-heading,
-.font-title {
+.font-heading {
   font-family: var(--font-heading) !important;
   color: var(--color-text-title);
   font-weight: 700;
@@ -116,16 +100,12 @@ p, span, a, li, input, textarea, button, select, label {
 
 /* Utility Colors & Backgrounds */
 .bg-soft-gray { background-color: var(--color-soft-gray); }
-.bg-soft-gray-alt { background-color: var(--color-soft-gray-alt); }
 .bg-navy { background-color: var(--color-navy); }
-.bg-navy-dark { background-color: var(--color-navy-dark); }
 .bg-navy-deep { background-color: var(--color-navy-deep); }
 .bg-navy-subtle { background-color: var(--color-navy-subtle); }
 .text-navy { color: var(--color-navy); }
-.text-navy-dark { color: var(--color-navy-dark); }
 .text-navy-deep { color: var(--color-text-title); }
 .border-navy { border-color: var(--color-navy); }
-.border-soft { border-color: var(--color-border); }
 
 /* Buttons */
 .btn-navy {
@@ -289,6 +269,22 @@ p, span, a, li, input, textarea, button, select, label {
 .series-card-container:hover {
   border-color: #CBD5E1;
   box-shadow: 0 8px 24px -4px rgba(0, 43, 154, 0.08);
+}
+
+#hikvision,
+#zelt,
+#samsung,
+.series-card-container {
+  scroll-margin-top: 11.75rem;
+}
+
+@media (min-width: 768px) {
+  #hikvision,
+  #zelt,
+  #samsung,
+  .series-card-container {
+    scroll-margin-top: 9.5rem;
+  }
 }
 
 /* Size Chips */
@@ -465,7 +461,7 @@ p, span, a, li, input, textarea, button, select, label {
 
 /* Print styling */
 @media print {
-  .site-header, footer, .no-print {
+  .site-header, footer {
     display: none !important;
   }
 }
