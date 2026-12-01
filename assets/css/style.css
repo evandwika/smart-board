@@ -98,17 +98,15 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* Ensure text-white on headings and brand hero titles always stays pure white */
-.text-white,
 h1.text-white,
 h2.text-white,
 h3.text-white,
 h4.text-white,
+h5.text-white,
+h6.text-white,
 .font-heading.text-white,
 #hero-section h1,
-#brand-hero-section h1,
-#hikvision-hero-title,
-#samsung-hero-title,
-#zelt-hero-title {
+#brand-hero-section h1 {
   color: #FFFFFF !important;
 }
 
@@ -214,22 +212,99 @@ p, span, a, li, input, textarea, button, select, label {
   border-radius: 9999px !important;
 }
 
-/* Series Quick Navigation Pills */
+/* Series Quick Navigation - Segmented Brand & Series Dock */
 .series-pill {
-  transition: all 0.2s ease-in-out;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   white-space: nowrap;
   text-decoration: none;
-}
-.series-pill.active {
-  background-color: var(--color-navy);
-  color: #FFFFFF !important;
-  border-color: var(--color-navy) !important;
-  box-shadow: 0 2px 8px rgba(0, 43, 154, 0.25);
+  color: #475569;
+  border-radius: 0.5rem;
+  font-family: var(--font-heading);
 }
 .series-pill:not(.active):hover {
-  background-color: #F8FAFC;
   color: var(--color-navy);
+  background-color: #FFFFFF;
+}
+.series-pill.active {
+  background-color: var(--color-navy) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(0, 43, 154, 0.22);
+  font-weight: 700 !important;
+}
+
+/* Series Sub-navigation Pills (Compact Single-Row Contextual Dock) */
+.series-subpill {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  text-decoration: none;
+  color: #475569;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+@media (min-width: 640px) {
+  .series-subpill {
+    font-size: 0.8125rem;
+    padding: 0.375rem 0.875rem;
+  }
+}
+
+.series-subpill:not(.active):hover {
+  color: var(--color-navy);
+  background-color: #FFFFFF;
+}
+
+.series-subpill.active {
+  background-color: var(--color-navy-subtle) !important;
+  color: var(--color-navy) !important;
+  border-color: rgba(0, 43, 154, 0.16) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  font-weight: 700 !important;
+}
+
+/* Series Card Container Box */
+.series-card-container {
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  border: 1px solid #E2E8F0;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.04);
+}
+
+@media (min-width: 640px) {
+  .series-card-container {
+    padding: 2rem;
+  }
+}
+
+.series-card-container:hover {
   border-color: #CBD5E1;
+  box-shadow: 0 8px 24px -4px rgba(0, 43, 154, 0.08);
+}
+
+/* Size Chips */
+.size-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  color: #0F172A;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 0.5rem;
+  letter-spacing: 0.025em;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
 /* Card Styling */
@@ -390,7 +465,7 @@ p, span, a, li, input, textarea, button, select, label {
 
 /* Print styling */
 @media print {
-  .site-header, .floating-whatsapp, footer, .no-print {
+  .site-header, footer, .no-print {
     display: none !important;
   }
 }
@@ -464,28 +539,20 @@ p, span, a, li, input, textarea, button, select, label {
   transform: translateY(0);
 }
 
-.portfolio-bento-card .bento-arrow-btn {
-  transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.portfolio-bento-card:hover .bento-arrow-btn,
-.portfolio-bento-card.active .bento-arrow-btn {
-  transform: scale(1.1);
-  background-color: var(--color-navy-light);
-  border-color: var(--color-navy-light);
-}
-
 /* ==========================================================================
-   SCROLL REVEAL ANIMATIONS (Smooth, Apple-Grade & 60fps GPU Accelerated)
+   SCROLL REVEAL ANIMATIONS (Smooth, Staggered & 60fps GPU Accelerated)
    ========================================================================== */
 .scroll-reveal {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 24px, 0);
   will-change: opacity, transform;
   backface-visibility: hidden;
-  perspective: 1000px;
+}
+
+.scroll-reveal:not(.reveal-completed) {
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) !important;
 }
 
 .scroll-reveal.is-revealed {
@@ -493,22 +560,16 @@ p, span, a, li, input, textarea, button, select, label {
   transform: translate3d(0, 0, 0);
 }
 
-/* Once fully revealed, release transform so hover transitions remain 100% fluid */
+/* Setelah animasi masuk selesai, lepas override agar hover native (Tailwind/.card-clean) tetap mulus */
 .scroll-reveal.reveal-completed {
   transform: none;
-  transition: opacity 0.3s ease;
   will-change: auto;
 }
 
-/* Stagger delay classes */
-.delay-75  { transition-delay: 75ms; }
-.delay-150 { transition-delay: 150ms; }
-.delay-225 { transition-delay: 225ms; }
-.delay-300 { transition-delay: 300ms; }
-
 /* Accessibility: respect user preference for reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .scroll-reveal {
+  .scroll-reveal,
+  .scroll-reveal:not(.reveal-completed) {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -524,23 +585,13 @@ p, span, a, li, input, textarea, button, select, label {
   font-display: swap;
 }
 
-/* Responsive Table Wrapper */
-.table-responsive,
-.table-wrapper {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  width: 100%;
-  max-width: 100%;
-}
-
 /* Mobile Touch Target Standards (WCAG 2.1 Level AA >= 44x44px) */
 @media (max-width: 768px) {
   .btn-navy,
   .btn-whatsapp,
   .btn-secondary,
   #mobileMenuToggle,
-  #mobileMenuBtn,
-  .faq-toggle-btn {
+  .faq-trigger {
     min-height: 44px;
   }
 
@@ -563,12 +614,5 @@ p, span, a, li, input, textarea, button, select, label {
   }
   #series-nav-bar::-webkit-scrollbar {
     display: none;
-  }
-}
-
-/* Desktop High-Resolution Tweaks */
-@media (min-width: 1280px) {
-  .hero-container {
-    max-width: 1280px;
   }
 }
