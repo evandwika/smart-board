@@ -31,16 +31,13 @@
   <!-- Favicon & Fonts -->
   <link rel="icon" type="image/webp" href="../assets/images/favicon.webp">
   <meta name="theme-color" content="#002B9A">
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap"></noscript>
 
-  <!-- Tailwind CDN & Styles -->
+  <!-- Clean URL & Precompiled Tailwind Styles -->
     <script>
     // Clean URL: Hapus 'index.html' dari address bar jika pengguna membuka langsung file index.html
     if (window.location.pathname.endsWith('/index.html')) {
@@ -48,33 +45,7 @@
       window.history.replaceState(null, '', cleanPath);
     }
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              DEFAULT: '#002B9A',
-              dark: '#001A66',
-              deep: '#051336',
-              light: '#1A4ED8',
-              subtle: '#EEF2FF',
-            },
-            soft: {
-              gray: '#F8FAFC',
-              alt: '#F1F5F9',
-              border: '#E2E8F0',
-            }
-          },
-          fontFamily: {
-            heading: ['Plus Jakarta Sans', 'sans-serif'],
-            body: ['Poppins', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="../assets/css/tailwind.min.css">
   <link rel="stylesheet" href="../assets/css/style.css">
 
   <!-- Schema.org Blog & BreadcrumbList Structured Data -->

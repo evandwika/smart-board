@@ -35,18 +35,14 @@
   <meta name="theme-color" content="#002B9A">
 
   <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap"></noscript>
-  <link rel="preload" as="image" href="assets/images/hero-home.webp" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="assets/images/hero-home-mobile.webp 768w, assets/images/hero-home.webp 1440w" imagesizes="100vw" fetchpriority="high">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Clean URL & Precompiled Tailwind Styles -->
   <script>
     // Clean URL: Hapus 'index.html' dari address bar jika pengguna membuka langsung file index.html
     if (window.location.pathname.endsWith('/index.html')) {
@@ -54,32 +50,7 @@
       window.history.replaceState(null, '', cleanPath);
     }
   </script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              DEFAULT: '#002B9A',
-              dark: '#001F6E',
-              deep: '#001449',
-              light: '#1A46C4',
-              subtle: '#EEF3FF',
-            },
-            soft: {
-              gray: '#F8FAFC',
-              'gray-alt': '#F1F5F9',
-              border: '#E2E8F0',
-            }
-          },
-          fontFamily: {
-            heading: ['Plus Jakarta Sans', 'sans-serif'],
-            body: ['Poppins', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="assets/css/tailwind.min.css">
 
   <!-- Custom Site Styles -->
   <link rel="stylesheet" href="assets/css/style.css">
@@ -288,7 +259,7 @@
     <section id="hero-section" class="relative min-h-[440px] sm:min-h-[540px] lg:min-h-[600px] flex items-center overflow-hidden border-b border-soft-border" aria-labelledby="hero-title">
       <!-- Background Image Container -->
       <div class="absolute inset-0 z-0">
-        <img decoding="sync" src="assets/images/hero-home.webp" alt="Smart Board Ruang Rapat Interaktif Cahaya Mustika" class="w-full h-full object-cover object-right lg:object-center" width="1440" height="665" fetchpriority="high">
+        <img decoding="sync" src="assets/images/hero-home.webp" srcset="assets/images/hero-home-mobile.webp 768w, assets/images/hero-home.webp 1440w" sizes="100vw" alt="Smart Board Ruang Rapat Interaktif Cahaya Mustika" class="w-full h-full object-cover object-right lg:object-center" width="1440" height="665" fetchpriority="high">
         <!-- Lapisan Gelap Merata di Seluruh Gambar -->
         <div class="absolute inset-0 bg-black/55"></div>
         <!-- Lapisan Gradien Hitam Ekstra di Sisi Kiri untuk Kontras Teks Maksimal -->

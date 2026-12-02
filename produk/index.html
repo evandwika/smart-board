@@ -31,17 +31,14 @@
   <!-- Favicon & Fonts -->
   <link rel="icon" type="image/webp" href="../assets/images/favicon.webp">
   <meta name="theme-color" content="#002B9A">
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap"></noscript>
-  <link rel="preload" as="image" href="../assets/images/hero-produk.webp" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="../assets/images/hero-produk-mobile.webp 768w, ../assets/images/hero-produk.webp 1920w" imagesizes="100vw" fetchpriority="high">
 
-  <!-- Tailwind CDN & Styles -->
+  <!-- Clean URL & Precompiled Tailwind Styles -->
   <script>
     // Clean URL: Hapus 'index.html' dari address bar jika pengguna membuka langsung file index.html
     if (window.location.pathname.endsWith('/index.html')) {
@@ -49,33 +46,7 @@
       window.history.replaceState(null, '', cleanPath);
     }
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              DEFAULT: '#002B9A',
-              dark: '#001A66',
-              deep: '#051336',
-              light: '#1A4ED8',
-              subtle: '#EEF2FF',
-            },
-            soft: {
-              gray: '#F8FAFC',
-              alt: '#F1F5F9',
-              border: '#E2E8F0',
-            }
-          },
-          fontFamily: {
-            heading: ['Plus Jakarta Sans', 'sans-serif'],
-            body: ['Poppins', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="../assets/css/tailwind.min.css">
   <link rel="stylesheet" href="../assets/css/style.css">
 
   <!-- Schema.org CollectionPage, ItemList & BreadcrumbList -->
@@ -246,7 +217,7 @@
     <section id="brand-hero-section" class="relative bg-navy-deep text-white py-14 sm:py-20 overflow-hidden" aria-label="Hero Katalog Produk Smart Board">
       <!-- Background Image dengan Overlay (Responsif Mobile & Desktop) -->
       <div class="absolute inset-0 z-0">
-        <img decoding="sync" src="../assets/images/hero-produk.webp" alt="Katalog Smart Board Interaktif Hikvision, ZELT dan Samsung" class="w-full h-full object-cover object-right lg:object-center brightness-95" width="1920" height="640" fetchpriority="high">
+        <img decoding="sync" src="../assets/images/hero-produk.webp" srcset="../assets/images/hero-produk-mobile.webp 768w, ../assets/images/hero-produk.webp 1920w" sizes="100vw" alt="Katalog Smart Board Interaktif Hikvision, ZELT dan Samsung" class="w-full h-full object-cover object-right lg:object-center brightness-95" width="1920" height="640" fetchpriority="high">
         <div class="absolute inset-0 bg-gradient-to-b from-[#051336]/90 via-[#051336]/80 to-[#051336]/75 lg:bg-gradient-to-r lg:from-[#051336]/90 lg:via-[#051336]/60 lg:via-35% lg:to-transparent"></div>
       </div>
 
