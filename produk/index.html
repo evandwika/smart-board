@@ -233,10 +233,10 @@
     
     <!-- HERO SECTION (Background Image Hero Sesuai Permintaan) -->
     <section id="brand-hero-section" class="relative bg-navy-deep text-white py-14 sm:py-20 overflow-hidden" aria-label="Hero Katalog Produk Smart Board">
-      <!-- Background Image dengan Overlay -->
+      <!-- Background Image dengan Overlay (Responsif Mobile & Desktop) -->
       <div class="absolute inset-0 z-0">
         <img src="../assets/images/hero-produk.webp" alt="Katalog Smart Board Interaktif Hikvision, ZELT dan Samsung" class="w-full h-full object-cover object-right lg:object-center brightness-95" width="1024" height="341" fetchpriority="high">
-        <div class="absolute inset-0 bg-gradient-to-r from-[#051336]/90 via-[#051336]/60 via-35% to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#051336]/90 via-[#051336]/80 to-[#051336]/75 lg:bg-gradient-to-r lg:from-[#051336]/90 lg:via-[#051336]/60 lg:via-35% lg:to-transparent"></div>
       </div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -254,7 +254,7 @@
 
           <!-- CTA -->
           <div class="pt-2 flex flex-wrap items-center gap-3">
-            <a href="https://wa.me/628113301819?text=Halo%20CV%20Cahaya%20Mustika,%20saya%20tertarik%20dengan%20produk%20Smart%20Board." target="_blank" rel="noopener noreferrer" class="btn-whatsapp btn-pill !rounded-full text-xs sm:text-sm py-3.5 px-8 shadow-lg inline-flex items-center gap-2.5 font-bold hover:scale-105 transition-transform">
+            <a href="https://wa.me/628113301819?text=Halo%20CV%20Cahaya%20Mustika,%20saya%20tertarik%20dengan%20produk%20Smart%20Board." target="_blank" rel="noopener noreferrer" class="btn-whatsapp btn-pill !rounded-full w-full sm:w-auto justify-center text-xs sm:text-sm py-3.5 px-8 shadow-lg inline-flex items-center gap-2.5 font-bold hover:scale-105 transition-transform">
               <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
               <span>Konsultasi Sekarang</span>
             </a>
@@ -265,20 +265,20 @@
     </section>
 
     <!-- STICKY BRAND & CONTEXTUAL SERIES NAVIGATION BAR -->
-    <nav id="series-nav-bar" class="sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90 py-3 shadow-xs" aria-label="Navigasi Merek dan Series Produk">
+    <nav id="series-nav-bar" class="sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90 py-2 md:py-3 shadow-xs" aria-label="Navigasi Merek dan Series Produk">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row items-center justify-center gap-2.5 md:gap-4">
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-center gap-2 md:gap-4">
 
           <!-- Pilihan Merek Utama -->
-          <div class="inline-flex items-center gap-1 bg-slate-100/90 border border-slate-200/80 p-1 rounded-xl shrink-0">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pl-2.5 pr-1.5 select-none hidden sm:inline">Merek</span>
-            <a href="#hikvision" data-brand="hikvision" class="series-pill active px-3.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold tracking-tight transition-all duration-200">
+          <div class="grid grid-cols-3 md:inline-flex items-center gap-1 bg-slate-100/90 border border-slate-200/80 p-1 rounded-xl shrink-0 w-full md:w-auto">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pl-2.5 pr-1.5 select-none hidden md:inline">Merek</span>
+            <a href="#hikvision" data-brand="hikvision" class="series-pill active px-2 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold tracking-tight transition-all duration-200 text-center">
               Hikvision
             </a>
-            <a href="#zelt" data-brand="zelt" class="series-pill px-3.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold tracking-tight transition-all duration-200">
+            <a href="#zelt" data-brand="zelt" class="series-pill px-2 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold tracking-tight transition-all duration-200 text-center">
               ZELT
             </a>
-            <a href="#samsung" data-brand="samsung" class="series-pill px-3.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold tracking-tight transition-all duration-200">
+            <a href="#samsung" data-brand="samsung" class="series-pill px-2 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold tracking-tight transition-all duration-200 text-center">
               Samsung
             </a>
           </div>
@@ -287,8 +287,8 @@
           <span class="hidden md:block w-px h-6 bg-slate-200 shrink-0" aria-hidden="true"></span>
 
           <!-- Pilihan Series Kontekstual -->
-          <div class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 px-1.5 py-1 rounded-xl max-w-full overflow-x-auto no-scrollbar">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pl-2 pr-1 select-none hidden sm:inline shrink-0">Series</span>
+          <div class="flex md:inline-flex items-center justify-start md:justify-center gap-1.5 bg-slate-50 border border-slate-200/80 px-1.5 py-1 rounded-xl w-full md:w-auto max-w-full overflow-x-auto no-scrollbar">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pl-2 pr-1 select-none hidden md:inline shrink-0">Series</span>
 
             <!-- Series Hikvision -->
             <div data-brand-series="hikvision" class="series-subnav flex items-center gap-1">
@@ -1175,12 +1175,12 @@
         <p class="text-xs sm:text-sm md:text-base text-blue-100/90 max-w-2xl mx-auto leading-relaxed font-body">
           Konsultasikan luas ruangan, kapasitas peserta, dan kebutuhan fitur Anda bersama tim kami untuk memilih seri serta ukuran Smart Board yang paling tepat.
         </p>
-        <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
-          <a href="https://wa.me/628113301819?text=Halo%20CV%20Cahaya%20Mustika,%20saya%20tertarik%20dengan%20produk%20Smart%20Board." target="_blank" rel="noopener noreferrer" class="btn-whatsapp btn-pill !rounded-full text-xs sm:text-sm py-3.5 px-8 shadow-lg inline-flex items-center gap-2 font-bold hover:scale-105 transition-transform">
+        <div class="pt-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+          <a href="https://wa.me/628113301819?text=Halo%20CV%20Cahaya%20Mustika,%20saya%20tertarik%20dengan%20produk%20Smart%20Board." target="_blank" rel="noopener noreferrer" class="btn-whatsapp btn-pill !rounded-full w-full sm:w-auto justify-center text-xs sm:text-sm py-3.5 px-8 shadow-lg inline-flex items-center gap-2 font-bold hover:scale-105 transition-transform">
             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
             <span>Hubungi Konsultan via WhatsApp</span>
           </a>
-          <a href="../portofolio/" class="btn-pill !rounded-full text-xs sm:text-sm py-3.5 px-8 bg-white/10 hover:bg-white text-white hover:text-navy border border-white/20 hover:border-white transition font-semibold inline-flex items-center gap-2">
+          <a href="../portofolio/" class="btn-pill !rounded-full w-full sm:w-auto justify-center text-xs sm:text-sm py-3.5 px-8 bg-white/10 hover:bg-white text-white hover:text-navy border border-white/20 hover:border-white transition font-semibold inline-flex items-center gap-2">
             <span>Lihat Hasil Pemasangan</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>

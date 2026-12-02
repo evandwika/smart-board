@@ -57,6 +57,7 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -66,7 +67,7 @@ body {
   background-color: var(--color-soft-gray);
   color: var(--color-text-main);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -193,6 +194,24 @@ p, span, a, li, input, textarea, button, select, label {
 }
 
 /* Series Quick Navigation - Segmented Brand & Series Dock */
+.brand-tab-btn {
+  color: #475569;
+  background-color: transparent;
+  border: 1px solid transparent;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+.brand-tab-btn:not(.active):hover {
+  color: var(--color-navy);
+  background-color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+.brand-tab-btn.active {
+  background-color: var(--color-navy) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 16px -2px rgba(0, 43, 154, 0.28);
+}
+
 .series-pill {
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   white-space: nowrap;
@@ -254,14 +273,15 @@ p, span, a, li, input, textarea, button, select, label {
 .series-card-container {
   background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
   border: 1px solid #E2E8F0;
-  border-radius: 1.5rem;
-  padding: 1.5rem;
+  border-radius: 1rem;
+  padding: 1rem;
   transition: all 0.3s ease;
   box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.04);
 }
 
 @media (min-width: 640px) {
   .series-card-container {
+    border-radius: 1.5rem;
     padding: 2rem;
   }
 }
@@ -577,12 +597,17 @@ p, span, a, li, input, textarea, button, select, label {
    PERFORMANCE, ACCESSIBILITY & RESPONSIVE PERFECTION
    ========================================================================== */
 #hero-title {
-  min-height: 2.36em;
   font-display: swap;
 }
 
-/* Mobile Touch Target Standards (WCAG 2.1 Level AA >= 44x44px) */
-@media (max-width: 768px) {
+@media (min-width: 640px) {
+  #hero-title {
+    min-height: 2.36em;
+  }
+}
+
+/* Mobile Touch Target & Layout Standards (< 768px) */
+@media (max-width: 767px) {
   .btn-navy,
   .btn-whatsapp,
   .btn-secondary,
@@ -598,9 +623,15 @@ p, span, a, li, input, textarea, button, select, label {
     padding-right: 1rem;
   }
 
-  /* Bento Grid Mobile Readability: ensure caption overlay has solid contrast */
+  /* Bento Grid Mobile Readability: tampilkan deskripsi langsung di layar sentuh tanpa perlu hover */
   .portfolio-bento-card .bento-overlay {
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.1) 0%, rgba(15, 23, 42, 0.6) 45%, rgba(5, 19, 54, 0.96) 100%);
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.15) 0%, rgba(15, 23, 42, 0.65) 42%, rgba(5, 19, 54, 0.96) 100%);
+  }
+
+  .portfolio-bento-card .bento-desc-wrapper {
+    max-height: 240px;
+    opacity: 1;
+    transform: translateY(0);
   }
 
   /* Series sticky nav smooth horizontal swiping */

@@ -278,10 +278,10 @@
     <!-- ARTICLES EDITORIAL CONTAINER (8/4 Layout: Artikel Utama & Grid di Kiri, Pencarian/Kategori/Terbaru di Kanan) -->
     <section id="daftar-artikel" class="py-10 sm:py-14 bg-soft-gray border-b border-soft-border" aria-labelledby="regular-articles-title">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
 
           <!-- KOLOM KIRI: ARTIKEL PILIHAN + GRID ARTIKEL -->
-          <div class="lg:col-span-8 space-y-8">
+          <div class="order-2 lg:order-1 lg:col-span-8 space-y-6 sm:space-y-8">
             
             <!-- Featured Spotlight Story -->
             <article id="featuredArticleCard" data-article-category="panduan" class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs hover:shadow-xl hover:border-navy/40 transition-all duration-300 group">
@@ -519,11 +519,11 @@
 
           </div><!-- /End Kolom Kiri -->
 
-          <!-- KOLOM KANAN (SIDEBAR): PENCARIAN, KATEGORI, & POSTINGAN ARTIKEL TERBARU -->
-          <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28" aria-label="Sidebar Artikel">
+          <!-- KOLOM KANAN (SIDEBAR): PENCARIAN & KATEGORI DI ATAS PADA MOBILE, POSTINGAN TERBARU DI BAWAH -->
+          <aside class="contents lg:block lg:order-2 lg:col-span-4 lg:space-y-6 lg:sticky lg:top-28" aria-label="Sidebar Artikel">
 
             <!-- Widget 1: Pencarian Artikel -->
-            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-3.5">
+            <div class="order-1 bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-xs space-y-3">
               <div class="flex items-center gap-2.5">
                 <span class="w-1 h-5 rounded-full bg-navy block shrink-0"></span>
                 <h2 class="text-sm sm:text-base font-extrabold text-navy-deep font-heading tracking-tight">
@@ -546,35 +546,35 @@
             </div>
 
             <!-- Widget 2: Kategori Artikel -->
-            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-3.5">
+            <div class="order-1 bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-xs space-y-3">
               <div class="flex items-center gap-2.5">
                 <span class="w-1 h-5 rounded-full bg-navy block shrink-0"></span>
                 <h2 class="text-sm sm:text-base font-extrabold text-navy-deep font-heading tracking-tight">
                   Kategori
                 </h2>
               </div>
-              <div class="flex flex-col gap-1.5" role="group" aria-label="Kategori Artikel">
-                <button type="button" data-article-filter="all" aria-pressed="true" class="active w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white border border-navy shadow-sm transition text-left">
-                  <span>Semua Artikel</span>
-                  <span class="article-cat-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white">7</span>
+              <div class="grid grid-cols-2 lg:flex lg:flex-col gap-1.5 sm:gap-2" role="group" aria-label="Kategori Artikel">
+                <button type="button" data-article-filter="all" aria-pressed="true" class="active w-full flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white border border-navy shadow-sm transition text-left">
+                  <span class="truncate">Semua Artikel</span>
+                  <span class="article-cat-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white shrink-0">7</span>
                 </button>
-                <button type="button" data-article-filter="panduan" aria-pressed="false" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-700 border border-slate-200/70 hover:bg-blue-50/70 hover:text-navy hover:border-navy/25 transition text-left">
-                  <span>Panduan &amp; Tips</span>
-                  <span class="article-cat-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-white text-slate-500 border border-slate-200">3</span>
+                <button type="button" data-article-filter="panduan" aria-pressed="false" class="w-full flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-700 border border-slate-200/70 hover:bg-blue-50/70 hover:text-navy hover:border-navy/25 transition text-left">
+                  <span class="truncate">Panduan &amp; Tips</span>
+                  <span class="article-cat-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-white text-slate-500 border border-slate-200 shrink-0">3</span>
                 </button>
-                <button type="button" data-article-filter="teknologi" aria-pressed="false" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-700 border border-slate-200/70 hover:bg-blue-50/70 hover:text-navy hover:border-navy/25 transition text-left">
-                  <span>Teknologi &amp; Komparasi</span>
-                  <span class="article-cat-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-white text-slate-500 border border-slate-200">2</span>
+                <button type="button" data-article-filter="teknologi" aria-pressed="false" class="w-full flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-700 border border-slate-200/70 hover:bg-blue-50/70 hover:text-navy hover:border-navy/25 transition text-left">
+                  <span class="truncate">Teknologi &amp; Komparasi</span>
+                  <span class="article-cat-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-white text-slate-500 border border-slate-200 shrink-0">2</span>
                 </button>
-                <button type="button" data-article-filter="institusi" aria-pressed="false" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-700 border border-slate-200/70 hover:bg-blue-50/70 hover:text-navy hover:border-navy/25 transition text-left">
-                  <span>Kampus &amp; Pengadaan</span>
-                  <span class="article-cat-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-white text-slate-500 border border-slate-200">2</span>
+                <button type="button" data-article-filter="institusi" aria-pressed="false" class="w-full flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-700 border border-slate-200/70 hover:bg-blue-50/70 hover:text-navy hover:border-navy/25 transition text-left">
+                  <span class="truncate">Kampus &amp; Pengadaan</span>
+                  <span class="article-cat-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-white text-slate-500 border border-slate-200 shrink-0">2</span>
                 </button>
               </div>
             </div>
 
             <!-- Widget 3: Postingan Artikel Terbaru -->
-            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+            <div class="order-3 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
               <div class="flex items-center gap-2.5">
                 <span class="w-1 h-5 rounded-full bg-navy block shrink-0"></span>
                 <h2 class="text-sm sm:text-base font-extrabold text-navy-deep font-heading tracking-tight">

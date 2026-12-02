@@ -138,13 +138,11 @@ function initBrandTabs() {
 
       // Update buttons
       tabBtns.forEach(b => {
-        b.classList.remove('active', 'bg-navy-deep', 'border-navy-deep', 'text-white', 'shadow-md');
-        b.classList.add('bg-white', 'border-slate-200', 'text-slate-700', 'shadow-xs');
+        b.classList.remove('active');
         b.setAttribute('aria-selected', 'false');
       });
 
-      btn.classList.add('active', 'bg-navy-deep', 'border-navy-deep', 'text-white', 'shadow-md');
-      btn.classList.remove('bg-white', 'border-slate-200', 'text-slate-700', 'shadow-xs');
+      btn.classList.add('active');
       btn.setAttribute('aria-selected', 'true');
 
       // Update panels
