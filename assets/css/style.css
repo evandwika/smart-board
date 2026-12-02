@@ -295,7 +295,7 @@ p, span, a, li, input, textarea, button, select, label {
 #zelt,
 #samsung,
 .series-card-container {
-  scroll-margin-top: 11.75rem;
+  scroll-margin-top: 10.75rem;
 }
 
 @media (min-width: 768px) {
@@ -379,6 +379,27 @@ p, span, a, li, input, textarea, button, select, label {
 .site-header.site-header-solid {
   background-color: #ffffff;
   border-bottom-color: var(--color-border);
+}
+
+@keyframes mobileMenuSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#mobileMenu:not(.hidden) {
+  animation: mobileMenuSlideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#mobileMenuToggle[aria-expanded="true"] {
+  background-color: var(--color-navy-subtle);
+  border-color: rgba(0, 43, 154, 0.22);
+  color: var(--color-navy);
 }
 
 /* Active Nav link */

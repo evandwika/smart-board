@@ -52,35 +52,45 @@ function initNavbar() {
   }, { passive: true });
   window.requestAnimationFrame(updateNavbar);
 
+  function setMobileMenuOpen(open) {
+    if (!mobileToggle || !mobileMenu) return;
+    mobileToggle.setAttribute('aria-expanded', String(open));
+    mobileMenu.classList.toggle('hidden', !open);
+    const openIcon = mobileToggle.querySelector('[data-menu-open]');
+    const closeIcon = mobileToggle.querySelector('[data-menu-close]');
+    if (openIcon && closeIcon) {
+      openIcon.classList.toggle('hidden', open);
+      closeIcon.classList.toggle('hidden', !open);
+    }
+    if (open) {
+      header?.classList.add('scrolled');
+    } else if (window.scrollY <= 20) {
+      header?.classList.remove('scrolled');
+    }
+  }
+
   if (mobileToggle && mobileMenu) {
     mobileToggle.addEventListener('click', () => {
-      const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
-      mobileToggle.setAttribute('aria-expanded', !isExpanded);
-      mobileMenu.classList.toggle('hidden');
-      if (!mobileMenu.classList.contains('hidden')) {
-        header?.classList.add('scrolled');
-      } else if (window.scrollY <= 20) {
-        header?.classList.remove('scrolled');
-      }
+      const isClosed = mobileMenu.classList.contains('hidden');
+      setMobileMenuOpen(isClosed);
     });
 
     document.addEventListener('click', (e) => {
       if (!mobileToggle.contains(e.target) && !mobileMenu.contains(e.target)) {
-        mobileMenu.classList.add('hidden');
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        if (window.scrollY <= 20) {
-          header?.classList.remove('scrolled');
-        }
+        setMobileMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+        setMobileMenuOpen(false);
+        mobileToggle.focus();
       }
     });
 
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        if (window.scrollY <= 20) {
-          header?.classList.remove('scrolled');
-        }
+        setMobileMenuOpen(false);
       });
     });
   }
