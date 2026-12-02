@@ -617,6 +617,15 @@ p, span, a, li, input, textarea, button, select, label {
 /* ==========================================================================
    PERFORMANCE, ACCESSIBILITY & RESPONSIVE PERFECTION
    ========================================================================== */
+#galeri-pemasangan,
+#artikel-edukasi,
+#faq-smart-board,
+#konsultasi-cta,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
 #hero-title {
   font-display: swap;
 }

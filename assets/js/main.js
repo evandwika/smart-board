@@ -69,6 +69,19 @@ function initNavbar() {
     }
   }
 
+  const produkToggle = document.getElementById('mobileProdukToggle');
+  const produkSubmenu = document.getElementById('mobileProdukSubmenu');
+
+  if (produkToggle && produkSubmenu) {
+    produkToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = produkSubmenu.classList.toggle('hidden');
+      produkToggle.setAttribute('aria-expanded', String(!isHidden));
+      const chevron = produkToggle.querySelector('svg');
+      if (chevron) chevron.classList.toggle('rotate-180', !isHidden);
+    });
+  }
+
   if (mobileToggle && mobileMenu) {
     mobileToggle.addEventListener('click', () => {
       const isClosed = mobileMenu.classList.contains('hidden');

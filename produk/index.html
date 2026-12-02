@@ -31,9 +31,15 @@
   <!-- Favicon & Fonts -->
   <link rel="icon" type="image/webp" href="../assets/images/favicon.webp">
   <meta name="theme-color" content="#002B9A">
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap"></noscript>
+  <link rel="preload" as="image" href="../assets/images/hero-produk.webp" fetchpriority="high">
 
   <!-- Tailwind CDN & Styles -->
   <script>
@@ -147,7 +153,7 @@
         
         <!-- Brand Logo -->
         <a href="../" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-navy rounded-lg p-1" aria-label="Beranda Cahaya Mustika">
-          <img src="../assets/images/cahaya-mustika-logo.webp" alt="Logo Cahaya Mustika Office Equipment Center" class="h-8 sm:h-10 lg:h-12 w-auto object-contain transition duration-200 group-hover:opacity-95" width="220" height="48">
+          <img decoding="async" src="../assets/images/cahaya-mustika-logo.webp" alt="Logo Cahaya Mustika Office Equipment Center" class="h-8 sm:h-10 lg:h-12 w-auto object-contain transition duration-200 group-hover:opacity-95" width="220" height="48">
         </a>
 
         <!-- DESKTOP NAVIGATION + CTA -->
@@ -201,31 +207,34 @@
 
       </div>
     </div>
+    <!-- Mobile Floating Dropdown Menu (Mepet Kanan) -->
+    <div id="mobileMenu" class="hidden lg:hidden absolute right-4 top-[calc(100%+0.5rem)] w-72 sm:w-80 max-w-[calc(100vw-2rem)] bg-white border border-slate-200/90 rounded-2xl p-5 space-y-1 shadow-2xl max-h-[calc(100vh-5rem)] overflow-y-auto z-50">
+      <a href="../" class="block px-2 py-2 text-[15px] font-bold text-navy-deep hover:text-navy rounded-lg transition">Beranda</a>
 
-    <!-- Mobile Drawer Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden absolute left-0 right-0 top-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-4 pt-3 pb-5 space-y-1.5 shadow-xl max-h-[calc(100vh-4.25rem)] overflow-y-auto">
-      <a href="../" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-50 transition"><span>Beranda</span></a>
-
-      <!-- Mobile Produk & Merek -->
-      <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-2 space-y-2 my-1">
-        <a href="./" class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-bold text-navy bg-white border border-navy/15 shadow-xs" aria-current="page"><span>Produk</span><span class="w-1.5 h-1.5 rounded-full bg-navy shrink-0"></span></a>
-        <div class="grid grid-cols-3 gap-1.5">
-          <a href="#hikvision" class="text-center px-2 py-2 rounded-xl bg-white border border-slate-200/80 text-xs font-semibold text-navy-deep hover:border-navy hover:text-navy shadow-sm transition">Hikvision</a>
-          <a href="#zelt" class="text-center px-2 py-2 rounded-xl bg-white border border-slate-200/80 text-xs font-semibold text-navy-deep hover:border-navy hover:text-navy shadow-sm transition">ZELT</a>
-          <a href="#samsung" class="text-center px-2 py-2 rounded-xl bg-white border border-slate-200/80 text-xs font-semibold text-navy-deep hover:border-navy hover:text-navy shadow-sm transition">Samsung</a>
+      <!-- Mobile Produk Accordion -->
+      <div class="space-y-2 py-1">
+        <div class="flex items-center justify-between px-2 py-1.5">
+          <a href="./" class="text-[15px] font-bold text-navy" aria-current="page">Produk</a>
+          <button id="mobileProdukToggle" type="button" class="p-1.5 -mr-1.5 rounded-lg text-slate-700 hover:text-navy hover:bg-slate-100 transition" aria-expanded="true" aria-controls="mobileProdukSubmenu" aria-label="Tampilkan daftar merek Smart Board">
+            <svg class="w-4 h-4 rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+        </div>
+        <div id="mobileProdukSubmenu" class="bg-slate-50 rounded-xl px-4 py-1 divide-y divide-slate-200/70">
+          <a href="#hikvision" class="block py-2.5 text-sm font-medium text-navy-deep hover:text-navy transition">Smart Board Hikvision</a>
+          <a href="#zelt" class="block py-2.5 text-sm font-medium text-navy-deep hover:text-navy transition">Smart Board ZELT</a>
+          <a href="#samsung" class="block py-2.5 text-sm font-medium text-navy-deep hover:text-navy transition">Smart Board Samsung</a>
         </div>
       </div>
 
-      <a href="../portofolio/" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-50 transition"><span>Portofolio</span></a>
-      <a href="../artikel/" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-50 transition"><span>Artikel</span></a>
-      <a href="../kontak/" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-50 transition"><span>Kontak Kami</span></a>
+      <a href="../portofolio/" class="block px-2 py-2 text-[15px] font-bold text-navy-deep hover:text-navy rounded-lg transition">Portofolio</a>
+      <a href="../artikel/" class="block px-2 py-2 text-[15px] font-bold text-navy-deep hover:text-navy rounded-lg transition">Artikel</a>
+      <a href="../kontak/" class="block px-2 py-2 text-[15px] font-bold text-navy-deep hover:text-navy rounded-lg transition">Kontak Kami</a>
 
-      <div class="pt-3 mt-2 border-t border-slate-100">
-        <a href="https://wa.me/628113301819?text=Halo%20CV%20Cahaya%20Mustika,%20saya%20tertarik%20dengan%20produk%20Smart%20Board." target="_blank" rel="noopener noreferrer" class="btn-whatsapp btn-pill !rounded-full w-full justify-center py-3 text-sm font-bold shadow-md inline-flex items-center gap-2">
-          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-          </svg>
-          <span>Konsultasi via WhatsApp</span>
+      <div class="pt-3">
+        <a href="https://wa.me/628113301819?text=Halo%20CV%20Cahaya%20Mustika,%20saya%20tertarik%20dengan%20produk%20Smart%20Board." target="_blank" rel="noopener noreferrer" class="btn-whatsapp w-full !rounded-xl py-3 px-4 text-sm font-bold justify-center shadow-md inline-flex items-center gap-2">
+          <span>Konsultasi Sekarang</span>
         </a>
       </div>
     </div>
@@ -237,7 +246,7 @@
     <section id="brand-hero-section" class="relative bg-navy-deep text-white py-14 sm:py-20 overflow-hidden" aria-label="Hero Katalog Produk Smart Board">
       <!-- Background Image dengan Overlay (Responsif Mobile & Desktop) -->
       <div class="absolute inset-0 z-0">
-        <img src="../assets/images/hero-produk.webp" alt="Katalog Smart Board Interaktif Hikvision, ZELT dan Samsung" class="w-full h-full object-cover object-right lg:object-center brightness-95" width="1024" height="341" fetchpriority="high">
+        <img decoding="sync" src="../assets/images/hero-produk.webp" alt="Katalog Smart Board Interaktif Hikvision, ZELT dan Samsung" class="w-full h-full object-cover object-right lg:object-center brightness-95" width="1920" height="640" fetchpriority="high">
         <div class="absolute inset-0 bg-gradient-to-b from-[#051336]/90 via-[#051336]/80 to-[#051336]/75 lg:bg-gradient-to-r lg:from-[#051336]/90 lg:via-[#051336]/60 lg:via-35% lg:to-transparent"></div>
       </div>
 
@@ -364,7 +373,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/hikvision/hikvision-ultra.webp" alt="Hikvision DS-D5C65RB/A" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/hikvision/hikvision-ultra.webp" alt="Hikvision DS-D5C65RB/A" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Hikvision DS-D5C65RB/A
@@ -383,7 +392,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/hikvision/hikvision-ultra.webp" alt="Hikvision DS-D5C75RB/A" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/hikvision/hikvision-ultra.webp" alt="Hikvision DS-D5C75RB/A" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Hikvision DS-D5C75RB/A
@@ -402,7 +411,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/hikvision/hikvision-ultra.webp" alt="Hikvision DS-D5C86RB/A" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/hikvision/hikvision-ultra.webp" alt="Hikvision DS-D5C86RB/A" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Hikvision DS-D5C86RB/A
@@ -446,7 +455,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/hikvision/hikvision-performance.webp" alt="Hikvision DS-D5B65RB/EP" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/hikvision/hikvision-performance.webp" alt="Hikvision DS-D5B65RB/EP" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Hikvision DS-D5B65RB/EP
@@ -465,7 +474,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/hikvision/hikvision-performance.webp" alt="Hikvision DS-D5B75RB/EP" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/hikvision/hikvision-performance.webp" alt="Hikvision DS-D5B75RB/EP" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Hikvision DS-D5B75RB/EP
@@ -484,7 +493,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/hikvision/hikvision-performance.webp" alt="Hikvision DS-D5B86RB/EP" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/hikvision/hikvision-performance.webp" alt="Hikvision DS-D5B86RB/EP" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Hikvision DS-D5B86RB/EP
@@ -525,7 +534,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/hikvision/Active-Dongle-Hikvision-DS-D5SC3B-B.webp" alt="Active Dongle DS-D5SC3B-B" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/hikvision/Active-Dongle-Hikvision-DS-D5SC3B-B.webp" alt="Active Dongle DS-D5SC3B-B" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Active Dongle DS-D5SC3B-B
@@ -544,7 +553,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/hikvision/Mobile-Bracket-Hikvision-DS-D5ABKY3-SL.webp" alt="Mobile Bracket DS-D5ABKY3-SL" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/hikvision/Mobile-Bracket-Hikvision-DS-D5ABKY3-SL.webp" alt="Mobile Bracket DS-D5ABKY3-SL" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Mobile Bracket DS-D5ABKY3-SL
@@ -563,7 +572,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/hikvision/OPS-module-Hikvision-DS-D5AC12G5-8S2.webp" alt="OPS Module DS-D5AC12G5-8S2" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/hikvision/OPS-module-Hikvision-DS-D5AC12G5-8S2.webp" alt="OPS Module DS-D5AC12G5-8S2" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     OPS Module DS-D5AC12G5-8S2
@@ -628,7 +637,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Pro 65 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Pro 65 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     ZELT Pro 65 Inch
@@ -647,7 +656,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Pro 75 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Pro 75 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     ZELT Pro 75 Inch
@@ -666,7 +675,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Pro 85 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Pro 85 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     ZELT Pro 85 Inch
@@ -685,7 +694,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Pro 98 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Pro 98 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     ZELT Pro 98 Inch
@@ -704,7 +713,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Pro 103 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Pro 103 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     ZELT Pro 103 Inch
@@ -723,7 +732,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Pro 105 Inch Ultrawide" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Pro 105 Inch Ultrawide" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     ZELT Pro 105 Inch Ultrawide
@@ -767,7 +776,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Lite 65 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Lite 65 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     ZELT Lite 65 Inch
@@ -786,7 +795,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Lite 75 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Lite 75 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     ZELT Lite 75 Inch
@@ -805,7 +814,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Lite 85 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/zelt/zelt-lite-pro.webp" alt="ZELT Lite 85 Inch" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     ZELT Lite 85 Inch
@@ -846,7 +855,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/zelt/standing-smart-board-zelt.webp" alt="Standing Smart Board ZELT" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/zelt/standing-smart-board-zelt.webp" alt="Standing Smart Board ZELT" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Standing Smart Board ZELT
@@ -865,7 +874,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/zelt/active-dongle-usb-smart-board-zelt.webp" alt="Active Dongle USB ZELT" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/zelt/active-dongle-usb-smart-board-zelt.webp" alt="Active Dongle USB ZELT" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Active Dongle USB ZELT
@@ -884,7 +893,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/zelt/active-ops-smart-board-zelt.webp" alt="Active OPS ZELT" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/zelt/active-ops-smart-board-zelt.webp" alt="Active OPS ZELT" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Active OPS ZELT
@@ -946,7 +955,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/samsung/samsung-flip-wmb.webp" alt="Samsung Flip WM55B" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/samsung/samsung-flip-wmb.webp" alt="Samsung Flip WM55B" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Samsung Flip WM55B
@@ -965,7 +974,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/samsung/samsung-flip-wmb.webp" alt="Samsung Flip WM65B" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/samsung/samsung-flip-wmb.webp" alt="Samsung Flip WM65B" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Samsung Flip WM65B
@@ -984,7 +993,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/samsung/samsung-flip-wmb.webp" alt="Samsung Flip WM75B" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/samsung/samsung-flip-wmb.webp" alt="Samsung Flip WM75B" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Samsung Flip WM75B
@@ -1028,7 +1037,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/samsung/samsung-wad.webp" alt="Samsung WA65D" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/samsung/samsung-wad.webp" alt="Samsung WA65D" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Samsung WA65D
@@ -1047,7 +1056,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/samsung/samsung-wad.webp" alt="Samsung WA75D" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/samsung/samsung-wad.webp" alt="Samsung WA75D" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Samsung WA75D
@@ -1066,7 +1075,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/samsung/samsung-wad.webp" alt="Samsung WA86D" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/samsung/samsung-wad.webp" alt="Samsung WA86D" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Samsung WA86D
@@ -1107,7 +1116,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/samsung/Wall Mount Samsung.webp" alt="Wall Mount Samsung" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/samsung/Wall Mount Samsung.webp" alt="Wall Mount Samsung" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Wall Mount Samsung
@@ -1126,7 +1135,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/samsung/Mobile Stand Samsung.webp" alt="Mobile Stand Samsung" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/samsung/Mobile Stand Samsung.webp" alt="Mobile Stand Samsung" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     Mobile Stand Samsung
@@ -1145,7 +1154,7 @@
               <div class="card-clean p-5 flex flex-col justify-between border border-slate-200 hover:border-navy rounded-2xl transition-all duration-300 group bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 h-full">
                 <div class="w-full flex flex-col flex-grow">
                   <div class="relative bg-slate-50/90 rounded-xl p-4 flex items-center justify-center h-48 mb-4 border border-slate-100 group-hover:bg-blue-50/30 transition duration-300 overflow-hidden">
-                    <img src="../assets/images/samsung/OPS PC Samsung.webp" alt="OPS PC Samsung" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
+                    <img decoding="async" src="../assets/images/samsung/OPS PC Samsung.webp" alt="OPS PC Samsung" class="max-h-36 w-full object-contain group-hover:scale-105 transition duration-300" width="400" height="300" loading="lazy">
                   </div>
                   <h4 class="text-base font-bold text-navy-deep font-heading mb-1.5 group-hover:text-navy transition leading-snug">
                     OPS PC Samsung
@@ -1200,7 +1209,7 @@
         <!-- Brand Column with Vertical Logo -->
         <div class="lg:col-span-4 space-y-4">
           <a href="../" class="inline-block">
-            <img src="../assets/images/cahaya-mustika-logo-vertical.webp" alt="CV Cahaya Mustika Office Equipment Center" class="h-20 sm:h-24 w-auto object-contain" width="101" height="96">
+            <img decoding="async" src="../assets/images/cahaya-mustika-logo-vertical.webp" alt="CV Cahaya Mustika Office Equipment Center" class="h-20 sm:h-24 w-auto object-contain" width="101" height="96">
           </a>
           <p class="text-xs sm:text-sm text-slate-500 leading-relaxed font-body">
             Jual Smart Board untuk Kebutuhan Bisnis dan Pendidikan.
@@ -1268,6 +1277,6 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/main.js" defer></script>
 </body>
 </html>
