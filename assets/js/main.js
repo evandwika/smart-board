@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBrandTabs();
   initPortfolioBento();
   initSeriesNavScrollSpy();
+  initBrandSeriesScrollSpy();
   initScrollReveal();
   initArticleCategoryFilter();
 });
@@ -402,6 +403,75 @@ function initSeriesNavScrollSpy() {
 }
 
 // -------------------------------------------------------------
+// 5b. BRAND PAGE SERIES NAV: ikuti posisi scroll (tidak menetap)
+// -------------------------------------------------------------
+function initBrandSeriesScrollSpy() {
+  const nav = document.getElementById('brand-series-nav');
+  if (!nav || document.querySelector('.series-pill')) return;
+
+  const pills = Array.from(nav.querySelectorAll('.series-subpill'));
+  const items = pills
+    .map(pill => {
+      const hash = pill.getAttribute('href');
+      const el = hash && hash.startsWith('#') ? document.querySelector(hash) : null;
+      return el ? { pill, el } : null;
+    })
+    .filter(Boolean);
+  if (!items.length) return;
+
+  const scroller = nav.querySelector('.no-scrollbar');
+  let lockTimer = null;
+  let locked = false;
+  let activePill = null;
+
+  function setActive(pill) {
+    if (pill === activePill) return;
+    activePill = pill;
+    pills.forEach(p => p.classList.toggle('active', p === pill));
+    // Pada layar kecil, geser bar agar pill aktif tetap terlihat
+    if (scroller && scroller.scrollWidth > scroller.clientWidth) {
+      const target = pill.offsetLeft - (scroller.clientWidth - pill.offsetWidth) / 2;
+      scroller.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+    }
+  }
+
+  function update() {
+    if (locked) return;
+    const pos = window.scrollY + 220;
+    let current = items[0];
+    items.forEach(item => {
+      const top = item.el.getBoundingClientRect().top + window.scrollY;
+      if (top <= pos) current = item;
+    });
+    // Jika sudah di dasar halaman, aktifkan seri terakhir
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      current = items[items.length - 1];
+    }
+    setActive(current.pill);
+  }
+
+  items.forEach(item => {
+    item.pill.addEventListener('click', (e) => {
+      e.preventDefault();
+      locked = true;
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => { locked = false; update(); }, 900);
+      setActive(item.pill);
+      item.el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => { update(); ticking = false; });
+  }, { passive: true });
+
+  update();
+}
+
+// -------------------------------------------------------------
 // 6. SCROLL REVEAL ANIMATIONS (Smooth Staggered Reveal Across All Pages)
 // -------------------------------------------------------------
 function initScrollReveal() {
@@ -411,6 +481,8 @@ function initScrollReveal() {
   const targetSelectors = [
     // Cards & Portfolio Bento
     '.card-clean',
+    '.product-landing-block',
+    '.accessory-tile',
     '.portfolio-card-item',
     '.portfolio-bento-card',
     '.faq-item',

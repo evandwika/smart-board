@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <!-- Homepage -->
   <url>
     <loc>https://cahayamustika.com/</loc>
@@ -8,12 +8,36 @@
     <priority>1.0</priority>
   </url>
 
-  <!-- Unified Catalog Page -->
+  <!-- 3 Halaman Merek Smart Board -->
   <url>
-    <loc>https://cahayamustika.com/produk/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://cahayamustika.com/produk/hikvision/</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://cahayamustika.com/assets/images/hikvision/smart-board-hikvision.webp</image:loc>
+      <image:title>Smart Board Hikvision Ultra Series dan Performance Series</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cahayamustika.com/produk/zelt/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cahayamustika.com/assets/images/zelt/smart-board-zelt.webp</image:loc>
+      <image:title>Smart Board ZELT Pro Series dan ZELT Lite Series</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cahayamustika.com/produk/samsung/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cahayamustika.com/assets/images/samsung/smart-board-samsung.webp</image:loc>
+      <image:title>Smart Board Samsung Flip Pro WMB Series dan WAD Series</image:title>
+    </image:image>
   </url>
 
   <!-- Portofolio -->

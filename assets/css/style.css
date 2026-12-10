@@ -673,3 +673,682 @@ footer {
     display: none;
   }
 }
+
+/* === Landing-style Catalog Enhancements (Brand Product Pages) === */
+.catalog-band {
+  border-radius: 1.75rem;
+  padding: 2rem 1.25rem;
+}
+@media (min-width: 640px) {
+  .catalog-band { padding: 2.25rem 2rem; }
+}
+.catalog-band-tint {
+  background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+  border: 1px solid var(--color-border);
+}
+.catalog-band-plain {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+}
+.catalog-band-accessory {
+  background: linear-gradient(180deg, #FAF5FF 0%, #F5F3FF 100%);
+  border: 1px solid #E9D5FF;
+}
+
+.series-lead {
+  max-width: 50rem;
+}
+
+/* Flagship feature product spotlight */
+.feature-product {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-lg);
+}
+@media (min-width: 1024px) {
+  .feature-product {
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    padding: 2.25rem;
+  }
+}
+.feature-product-media {
+  background: var(--color-navy-subtle);
+  border-radius: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.75rem;
+  min-height: 240px;
+  position: relative;
+  overflow: hidden;
+}
+.feature-product-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: var(--color-navy);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.8rem;
+  border-radius: 9999px;
+}
+.feature-bullet-list {
+  display: grid;
+  gap: 0.6rem;
+}
+.feature-bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.825rem;
+  color: var(--color-text-main);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.feature-bullet svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--color-navy);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.supporting-grid-label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94A3B8;
+}
+
+/* ==========================================================================
+   Product Landing Block — editorial "spec-sheet" treatment for every
+   catalog product (non-accessory). Each product gets a full-width panel
+   with a large watermark index number, a framed device panel, and a
+   structured spec row instead of a generic card.
+   ========================================================================== */
+.product-landing-block {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.product-landing-block:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: #CBD5E1;
+}
+@media (min-width: 1024px) {
+  .product-landing-block {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: stretch;
+    border-radius: 1.75rem;
+    min-height: 400px;
+  }
+  .product-landing-block.reverse {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+  .product-landing-block.reverse > .product-landing-media {
+    order: 2;
+  }
+  .product-landing-block.reverse > .product-landing-body {
+    order: 1;
+  }
+}
+
+
+/* Media panel: light, neutral surface that matches the white-background
+   product photography instead of fighting it with a dark gradient */
+.product-landing-media {
+  position: relative;
+  z-index: 1;
+  background:
+    radial-gradient(130% 160% at 15% -10%, #EEF2FF 0%, transparent 55%),
+    linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.75rem 1.25rem;
+  min-height: 190px;
+  overflow: hidden;
+}
+@media (min-width: 640px) {
+  .product-landing-media {
+    padding: 2.25rem 2rem;
+    min-height: 240px;
+  }
+}
+@media (min-width: 1024px) {
+  .product-landing-media {
+    min-height: 100%;
+    padding: 2.75rem;
+  }
+}
+/* Faint dot-grid texture, a quiet technical cue rather than decoration */
+.product-landing-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 43, 154, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 70%);
+}
+/* Grounding shadow under the device to anchor it on the light surface */
+.product-landing-media::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: 60%;
+  height: 1.25rem;
+  background: radial-gradient(ellipse, rgba(5, 19, 54, 0.16) 0%, transparent 72%);
+  transform: translateX(-50%);
+  z-index: 0;
+}
+.product-landing-media img {
+  position: relative;
+  z-index: 1;
+  max-height: 10.5rem;
+  width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(15, 23, 42, 0.14));
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (min-width: 480px) {
+  .product-landing-media img { max-height: 13rem; }
+}
+@media (min-width: 640px) {
+  .product-landing-media img { max-height: 15rem; }
+}
+@media (min-width: 1024px) {
+  .product-landing-media img { max-height: 18.5rem; }
+}
+.product-landing-block:hover .product-landing-media img {
+  transform: scale(1.04) translateY(-3px);
+}
+
+.product-landing-flagship-tag {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #F2B33D;
+  color: #3A2800;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.6rem;
+  letter-spacing: 0.03em;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  box-shadow: 0 6px 14px rgba(242, 179, 61, 0.3);
+}
+@media (min-width: 640px) {
+  .product-landing-flagship-tag {
+    top: 1.25rem;
+    left: 1.25rem;
+    font-size: 0.65rem;
+    padding: 0.4rem 0.85rem;
+  }
+}
+
+.product-landing-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  justify-content: center;
+  padding: 1.5rem 1.25rem 1.75rem;
+}
+@media (min-width: 640px) {
+  .product-landing-body {
+    gap: 1rem;
+    padding: 2rem 2rem 2.25rem;
+  }
+}
+@media (min-width: 1024px) {
+  .product-landing-body {
+    gap: 1.25rem;
+    padding: 2.75rem 3rem;
+  }
+}
+
+.product-landing-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.product-landing-eyebrow-line {
+  width: 1.5rem;
+  height: 2px;
+  background: var(--color-navy);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+.product-landing-eyebrow-text {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.65rem;
+  color: var(--color-navy);
+  line-height: 1.3;
+}
+@media (min-width: 640px) {
+  .product-landing-eyebrow-text { font-size: 0.7rem; }
+}
+
+.product-landing-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: var(--color-navy-deep);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-size: 1.35rem;
+}
+@media (min-width: 480px) {
+  .product-landing-title { font-size: 1.55rem; }
+}
+@media (min-width: 640px) {
+  .product-landing-title { font-size: 1.85rem; }
+}
+@media (min-width: 1024px) {
+  .product-landing-title { font-size: 2.15rem; }
+}
+
+.product-landing-desc {
+  font-size: 0.825rem;
+  line-height: 1.65;
+  color: var(--color-text-main);
+  max-width: 42rem;
+}
+@media (min-width: 640px) {
+  .product-landing-desc { font-size: 0.9rem; }
+}
+@media (min-width: 1024px) {
+  .product-landing-desc { font-size: 0.975rem; }
+}
+
+/* Spec strip: compact structured facts rendered as a divided row, like a
+   technical datasheet rather than a decorative chip cluster */
+.product-landing-spec-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.product-landing-spec-strip-item {
+  flex: 1 1 auto;
+  min-width: 6rem;
+  padding: 0.6rem 0.85rem 0.6rem 0;
+  border-right: 1px solid var(--color-border);
+  margin-right: 0.85rem;
+}
+@media (min-width: 640px) {
+  .product-landing-spec-strip-item {
+    min-width: 7rem;
+    padding: 0.75rem 1.1rem 0.75rem 0;
+    margin-right: 1.1rem;
+  }
+}
+.product-landing-spec-strip-item:last-child {
+  border-right: none;
+  margin-right: 0;
+}
+.product-landing-spec-strip:has(.product-landing-spec-strip-item:only-child) .product-landing-spec-strip-item {
+  flex: 0 1 auto;
+  min-width: 9rem;
+}
+.product-landing-spec-strip-label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #94A3B8;
+  margin-bottom: 0.15rem;
+}
+@media (min-width: 640px) {
+  .product-landing-spec-strip-label { font-size: 0.64rem; margin-bottom: 0.2rem; }
+}
+.product-landing-spec-strip-value {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--color-navy-deep);
+  line-height: 1.2;
+}
+@media (min-width: 640px) {
+  .product-landing-spec-strip-value { font-size: 0.95rem; }
+}
+
+.product-landing-bullets {
+  display: grid;
+  gap: 0.55rem;
+}
+@media (min-width: 640px) {
+  .product-landing-bullets { gap: 0.65rem; }
+}
+.product-landing-bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--color-text-main);
+  font-weight: 500;
+  line-height: 1.5;
+}
+@media (min-width: 640px) {
+  .product-landing-bullet { gap: 0.65rem; font-size: 0.875rem; line-height: 1.55; }
+}
+.product-landing-bullet svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--color-navy);
+  width: 1rem;
+  height: 1rem;
+}
+@media (min-width: 640px) {
+  .product-landing-bullet svg { width: 1.1rem; height: 1.1rem; }
+}
+
+.product-landing-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.15rem;
+}
+.product-landing-cta-row .btn-whatsapp {
+  width: 100%;
+  justify-content: center;
+}
+@media (min-width: 480px) {
+  .product-landing-cta-row .btn-whatsapp {
+    width: auto;
+    justify-content: flex-start;
+  }
+}
+
+/* Accessory tiles: large vertical cards so image and description read clearly */
+.accessory-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.25rem;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  transition: var(--transition-smooth);
+  height: 100%;
+}
+.accessory-tile:hover {
+  border-color: #CBD5E1;
+  box-shadow: var(--shadow-lg);
+}
+.accessory-tile-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.accessory-tile-cta {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.accessory-tile-media {
+  width: 100%;
+  height: 15rem;
+  flex-shrink: 0;
+  background: #F8FAFC;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+.accessory-tile-media img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+}
+@media (min-width: 1024px) {
+  .accessory-tile-media { height: 17rem; }
+}
+
+/* Hero size-chip overrides (missing from precompiled Tailwind build) */
+.\!bg-white\/10 {
+  background-color: rgb(255 255 255 / 0.1) !important;
+}
+.\!border-white\/25 {
+  border-color: rgb(255 255 255 / 0.25) !important;
+}
+
+/* Brand hero: frameless product visual with soft glow */
+.brand-hero-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  isolation: isolate;
+}
+.brand-hero-media::before {
+  content: "";
+  position: absolute;
+  inset: 8% 4%;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(120, 160, 255, 0.28), rgba(120, 160, 255, 0.08) 55%, transparent 75%);
+  filter: blur(24px);
+}
+.brand-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgba(0, 8, 40, 0.5));
+}
+@media (min-width: 640px) {
+  .brand-hero-media { max-width: 34rem; }
+}
+@media (min-width: 1024px) {
+  .brand-hero-media { max-width: none; margin-inline: 0; }
+}
+
+/* Icon-only WhatsApp button for product & accessory cards */
+.btn-wa-icon {
+  width: 3rem;
+  height: 3rem;
+  min-height: 3rem;
+  padding: 0 !important;
+  gap: 0;
+  flex-shrink: 0;
+}
+.btn-wa-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Brand hero: layered navy gradient with soft glow and fine dot texture */
+.brand-hero {
+  --hero-glow: rgba(64, 120, 255, 0.38);
+  background:
+    radial-gradient(55% 75% at 88% 18%, var(--hero-glow) 0%, transparent 62%),
+    radial-gradient(45% 60% at 0% 100%, rgba(0, 43, 154, 0.55) 0%, transparent 70%),
+    linear-gradient(135deg, #051336 0%, #08226B 55%, #0B2F9E 130%);
+  isolation: isolate;
+}
+.brand-hero--hikvision { --hero-glow: rgba(56, 140, 255, 0.40); }
+.brand-hero--zelt { --hero-glow: rgba(120, 96, 255, 0.40); }
+.brand-hero--samsung { --hero-glow: rgba(40, 170, 255, 0.38); }
+.brand-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(100deg, transparent 5%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(100deg, transparent 5%, #000 55%, transparent 100%);
+  pointer-events: none;
+}
+.brand-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  pointer-events: none;
+}
+
+/* ======================================================================
+   BRAND HERO COLOR REFINEMENT
+   Each brand keeps the site's navy identity with a restrained signature
+   accent so the three product pages feel related but easy to distinguish.
+   ====================================================================== */
+.brand-hero {
+  --hero-deep: #081936;
+  --hero-mid: #102d58;
+  --hero-end: #1d467d;
+  --hero-glow: rgba(83, 148, 235, 0.28);
+  --hero-lower-glow: rgba(0, 43, 154, 0.18);
+  --hero-media-glow: rgba(104, 164, 245, 0.28);
+  --hero-line: rgba(255, 255, 255, 0.16);
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(46rem 26rem at 88% 10%, var(--hero-glow) 0%, transparent 72%),
+    radial-gradient(34rem 22rem at 4% 108%, var(--hero-lower-glow) 0%, transparent 74%),
+    linear-gradient(116deg, var(--hero-deep) 0%, var(--hero-mid) 56%, var(--hero-end) 100%);
+}
+
+/* Hikvision: midnight blue with a subtle warm-red signature accent. */
+.brand-hero--hikvision {
+  --hero-deep: #111b2e;
+  --hero-mid: #1b3450;
+  --hero-end: #294762;
+  --hero-glow: rgba(225, 83, 76, 0.25);
+  --hero-lower-glow: rgba(62, 126, 190, 0.20);
+  --hero-media-glow: rgba(224, 103, 91, 0.23);
+  --hero-line: rgba(255, 153, 139, 0.36);
+}
+
+/* Samsung: a clean, confident blue gradient with a cool highlight. */
+.brand-hero--samsung {
+  --hero-deep: #071a40;
+  --hero-mid: #103574;
+  --hero-end: #1c4d96;
+  --hero-glow: rgba(74, 157, 255, 0.32);
+  --hero-lower-glow: rgba(35, 91, 190, 0.22);
+  --hero-media-glow: rgba(91, 173, 255, 0.30);
+  --hero-line: rgba(139, 198, 255, 0.40);
+}
+
+/* ZELT: deep indigo with a restrained violet accent. */
+.brand-hero--zelt {
+  --hero-deep: #111b3c;
+  --hero-mid: #253565;
+  --hero-end: #3b4680;
+  --hero-glow: rgba(157, 133, 255, 0.27);
+  --hero-lower-glow: rgba(70, 111, 192, 0.20);
+  --hero-media-glow: rgba(166, 145, 255, 0.27);
+  --hero-line: rgba(190, 176, 255, 0.38);
+}
+
+.brand-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 84% 42%, transparent 0 10.5rem, var(--hero-line) 10.55rem 10.62rem, transparent 10.68rem),
+    radial-gradient(circle at 84% 42%, transparent 0 15.5rem, rgba(255, 255, 255, 0.07) 15.55rem 15.62rem, transparent 15.68rem),
+    radial-gradient(rgba(255, 255, 255, 0.055) 0.8px, transparent 0.9px);
+  background-size: auto, auto, 26px 26px;
+  -webkit-mask-image: linear-gradient(100deg, transparent 0%, rgba(0, 0, 0, 0.9) 54%, transparent 100%);
+  mask-image: linear-gradient(100deg, transparent 0%, rgba(0, 0, 0, 0.9) 54%, transparent 100%);
+}
+
+.brand-hero::after {
+  background: linear-gradient(90deg, transparent, var(--hero-line), transparent);
+}
+
+.brand-hero-media::before {
+  background: radial-gradient(ellipse at center, var(--hero-media-glow) 0%, rgba(255, 255, 255, 0.055) 46%, transparent 76%);
+  filter: blur(22px);
+}
+
+.brand-hero-media img {
+  filter: drop-shadow(0 20px 30px rgba(0, 8, 30, 0.42));
+}
+
+/* ======================================================================
+   WHATSAPP LOGO BUTTONS FOR EVERY PRODUCT AND ACCESSORY CARD
+   Keep the CTA compact and circular on mobile as well as desktop.
+   ====================================================================== */
+.btn-wa-icon,
+.product-landing-cta-row .btn-whatsapp.btn-wa-icon,
+.accessory-tile .btn-whatsapp.btn-wa-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.125rem;
+  min-width: 3.125rem;
+  height: 3.125rem;
+  min-height: 3.125rem;
+  padding: 0 !important;
+  gap: 0;
+  flex: 0 0 3.125rem;
+  border-radius: 9999px !important;
+  background: #25D366;
+  border: 1px solid #20BD5A;
+  color: #FFFFFF !important;
+  box-shadow: 0 7px 18px rgba(37, 211, 102, 0.24);
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.btn-wa-icon svg {
+  display: block;
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.btn-wa-icon:hover,
+.product-landing-cta-row .btn-whatsapp.btn-wa-icon:hover,
+.accessory-tile .btn-whatsapp.btn-wa-icon:hover {
+  background: #1EBE5D;
+  border-color: #1EBE5D;
+  color: #FFFFFF !important;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 10px 22px rgba(37, 211, 102, 0.32);
+}
+
+.btn-wa-icon:focus-visible {
+  outline: 3px solid rgba(37, 211, 102, 0.35);
+  outline-offset: 3px;
+}
