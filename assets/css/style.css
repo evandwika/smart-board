@@ -212,6 +212,15 @@ p, span, a, li, input, textarea, button, select, label {
   box-shadow: 0 6px 16px -2px rgba(0, 43, 154, 0.28);
 }
 
+/* Sembunyikan scrollbar pada switcher tab merek saat scroll menyamping di mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .series-pill {
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   white-space: nowrap;
@@ -1551,4 +1560,404 @@ footer {
 }
 .pcard2-cta:hover svg {
   color: #FFFFFF;
+}
+
+
+/* ==========================================================================
+   Series Pro Card — premium, information-dense card per product series:
+   framed product photo with a resolution badge, a kicker label with an
+   accent bar, title, description, an icon-led size list, and a confident
+   gradient CTA with a trailing arrow. Designed to read as a polished,
+   professional product showcase rather than a plain content tile.
+   ========================================================================== */
+.series-feature-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px -14px rgba(15, 23, 42, 0.12);
+  transition: var(--transition-smooth);
+}
+.series-feature-card:hover {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 24px 40px -16px rgba(0, 43, 154, 0.22);
+  border-color: #CBD5E1;
+  transform: translateY(-3px);
+}
+@media (min-width: 860px) {
+  .series-feature-card {
+    grid-template-columns: minmax(0, 20.5rem) minmax(0, 1fr);
+  }
+}
+
+.series-feature-media {
+  position: relative;
+  background:
+    radial-gradient(135% 160% at 15% -10%, #EAF0FF 0%, transparent 60%),
+    linear-gradient(165deg, #F8FAFC 0%, #EEF1F6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.25rem 1.75rem;
+  min-height: 15rem;
+  border-bottom: 1px solid var(--color-border);
+}
+@media (min-width: 860px) {
+  .series-feature-media {
+    border-bottom: none;
+    border-right: 1px solid var(--color-border);
+    min-height: 100%;
+  }
+}
+.series-feature-media::before {
+  content: '';
+  position: absolute;
+  inset: 1rem;
+  border: 1px dashed #D7DEEC;
+  border-radius: 1.1rem;
+  pointer-events: none;
+}
+.series-feature-media::after {
+  content: '';
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 1.6rem;
+  height: 1rem;
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.14) 0%, transparent 72%);
+  border-radius: 50%;
+}
+.series-feature-media img {
+  position: relative;
+  z-index: 1;
+  max-width: 80%;
+  max-height: 11.5rem;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(15, 23, 42, 0.16));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.series-feature-card:hover .series-feature-media img {
+  transform: scale(1.045) translateY(-2px);
+}
+
+.series-feature-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.1rem;
+  height: 3.1rem;
+  padding: 0 0.4rem;
+  background: var(--color-navy-deep);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.62rem;
+  line-height: 1.1;
+  text-align: center;
+  letter-spacing: 0.01em;
+  border-radius: 9999px;
+  box-shadow: 0 6px 14px rgba(5, 19, 54, 0.3);
+  border: 2px solid #FFFFFF;
+}
+
+.series-feature-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.85rem 1.85rem 2rem;
+}
+
+.series-feature-eyebrow {
+  position: relative;
+  align-self: flex-start;
+  padding-left: 0.85rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-navy);
+}
+.series-feature-eyebrow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  bottom: 0.1rem;
+  width: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, var(--color-navy) 0%, #60A5FA 100%);
+}
+
+.series-feature-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--color-navy-deep);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 640px) {
+  .series-feature-title { font-size: 1.6rem; }
+}
+
+.series-feature-desc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-text-main);
+  opacity: 0.82;
+  max-width: 36rem;
+}
+
+.series-feature-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 0;
+  margin-top: 0.15rem;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.series-feature-sizes-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  margin-right: 0.2rem;
+  width: 100%;
+}
+.series-feature-sizes-label svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: var(--color-navy);
+  flex-shrink: 0;
+}
+.size-chip-lg {
+  padding: 0.42rem 0.9rem;
+  font-size: 0.78rem;
+  border-radius: 0.6rem;
+  border: 1.5px solid var(--color-border);
+  background: #F8FAFC;
+  color: var(--color-navy-deep);
+  transition: var(--transition-smooth);
+}
+.series-feature-card:hover .size-chip-lg {
+  border-color: #BFD0F2;
+  background: var(--color-navy-subtle);
+}
+
+.series-feature-footer {
+  padding-top: 0.3rem;
+}
+.series-feature-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-deep) 100%);
+  color: #FFFFFF !important;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.85rem 1.3rem;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 43, 154, 0.25);
+  transition: var(--transition-smooth);
+}
+@media (min-width: 520px) {
+  .series-feature-cta { width: auto; }
+}
+.series-feature-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 43, 154, 0.32);
+}
+.series-feature-cta svg:first-child {
+  color: #4ADE80;
+}
+.series-feature-cta .cta-arrow {
+  color: #FFFFFF;
+  transition: transform 0.2s ease;
+}
+.series-feature-cta:hover .cta-arrow {
+  transform: translateX(3px);
+}
+
+.series-showcase-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* ==========================================================================
+   Accessory Card — compact, elegant vertical card for brand accessories.
+   Replaces the sideways spec-sheet card with a tidy portrait tile better
+   suited to small supporting items (dongles, stands, mounts, etc).
+   ========================================================================== */
+.accessory-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+@media (min-width: 560px) {
+  .accessory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .accessory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+}
+
+.accessory-card {
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 22px -14px rgba(15, 23, 42, 0.14);
+  transition: var(--transition-smooth);
+  height: 100%;
+}
+.accessory-card:hover {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 20px 32px -16px rgba(0, 43, 154, 0.22);
+  border-color: #CBD5E1;
+  transform: translateY(-3px);
+}
+
+.accessory-card-media {
+  position: relative;
+  background:
+    radial-gradient(130% 150% at 25% 0%, #EEF2FF 0%, transparent 60%),
+    linear-gradient(180deg, #F8FAFC 0%, #EEF1F6 100%);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 1.5rem;
+}
+.accessory-card-media img {
+  max-width: 78%;
+  max-height: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.14));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.accessory-card:hover .accessory-card-media img {
+  transform: scale(1.06);
+}
+
+.accessory-card-tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: #FFFFFF;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.1);
+}
+
+.accessory-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 0.5rem;
+  padding: 1.1rem 1.1rem 1.25rem;
+}
+
+.accessory-card-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--color-navy-deep);
+  line-height: 1.28;
+  letter-spacing: -0.005em;
+}
+
+.accessory-card-desc {
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--color-text-main);
+  opacity: 0.82;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.accessory-card-footer {
+  margin-top: auto;
+  padding-top: 0.65rem;
+}
+.accessory-card-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  background: var(--color-navy-subtle);
+  color: var(--color-navy-deep) !important;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.6rem;
+  border: 1px solid #DCE4FB;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+.accessory-card-cta svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: #15803D;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+.accessory-card-cta:hover {
+  background: var(--color-navy);
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 16px rgba(0, 43, 154, 0.22);
+}
+.accessory-card-cta:hover svg {
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Feature Icon Badge — small circular icon badge used atop info cards in
+   the brand "USP" and "trust" sections, for a more premium, scannable look.
+   ========================================================================== */
+.feature-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-deep) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(0, 43, 154, 0.22);
+  margin-bottom: 0.25rem;
+}
+.feature-icon-badge svg {
+  width: 1.3rem;
+  height: 1.3rem;
 }
