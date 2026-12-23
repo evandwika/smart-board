@@ -1961,3 +1961,12 @@ footer {
   width: 1.3rem;
   height: 1.3rem;
 }
+
+/* Hero brand (Hikvision, ZELT, Samsung): teks & CTA di tengah untuk mobile dan iPad.
+   Desktop (>= 1024px) tidak berubah. */
+@media (max-width: 1023.98px) {
+  #brand-hero-section .lg\:col-span-7 { text-align: center; }
+  #brand-hero-section .lg\:col-span-7 h1,
+  #brand-hero-section .lg\:col-span-7 p { margin-left: auto; margin-right: auto; }
+  #brand-hero-section .lg\:col-span-7 .flex-wrap { justify-content: center; }
+}
